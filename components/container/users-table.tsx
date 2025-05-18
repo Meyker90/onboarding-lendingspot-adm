@@ -35,7 +35,7 @@ const mockUsers = [
   {
     id: 3,
     name: "Ana Martínez",
-    role:"Default",
+    role: "Default",
     experience: "7 years",
     status: "Active",
     patients: 10,
@@ -143,12 +143,11 @@ export default function UsersTable({
   onSelectCaretaker?: (caretaker: Caretaker) => void;
 }) {
   const [page, setPage] = useState(1);
-  const maxSlice = page * 8;
-  const minSlice = maxSlice - 8;
+  const maxSlice = page * 10;
+  const minSlice = maxSlice - 10;
 
   function goPage(direction: "prev" | "next") {
     if (direction === "prev") {
-
       setPage((prevPage) => prevPage - 1);
     } else {
       setPage((prevPage) => prevPage + 1);
@@ -175,10 +174,7 @@ export default function UsersTable({
           </TableHeader>
           <TableBody>
             {displayData.map((user) => (
-              <UserRow
-                key={user.id}
-                user={user}
-              />
+              <UserRow key={user.id} user={user} />
             ))}
           </TableBody>
         </Table>
