@@ -10,12 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "../table";
 import { Button } from "../button";
 
-function CaretakerRow({
-  caretaker,
+function UserRow({
+  user,
   onSelectCaretaker,
 }: {
-  caretaker: Caretaker;
-  onSelectCaretaker?: (caretaker: Caretaker) => void;
+  user: User;
+  onSelectCaretaker?: (user: User) => void;
 }) {
   return (
     <TableRow className="select-text">
@@ -23,30 +23,29 @@ function CaretakerRow({
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8 select-none">
             <AvatarImage
-              src={caretaker.avatar || "/placeholder.svg"}
-              alt={caretaker.name}
+              src={user.avatar || "/placeholder.svg"}
+              alt={user.name}
             />
-            <AvatarFallback>{caretaker.name.substring(0, 2)}</AvatarFallback>
+            <AvatarFallback>{user.name.substring(0, 2)}</AvatarFallback>
           </Avatar>
-          {caretaker.name}
+          {user.name}
         </div>
       </TableCell>
-      <TableCell>{caretaker.specialty}</TableCell>
-      <TableCell>{caretaker.experience}</TableCell>
+      <TableCell>{user.role}</TableCell>
+      <TableCell>{user.experience}</TableCell>
       <TableCell className="select-none">
         <Badge
-          variant={caretaker.status === "Activo" ? "default" : "secondary"}
-          className={caretaker.status === "Activo" ? "bg-primary" : ""}
+          variant={user.status === "Active" ? "default" : "secondary"}
+          className={user.status === "Active" ? "bg-primary" : ""}
         >
-          {caretaker.status}
+          {user.status}
         </Badge>
       </TableCell>
-      <TableCell>{caretaker.patients}</TableCell>
       <TableCell className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Abrir menú</span>
+              <span className="sr-only">Open Menu</span>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -54,19 +53,18 @@ function CaretakerRow({
             {onSelectCaretaker && (
               <DropdownMenuItem
                 className="cursor-pointer"
-                onClick={() => onSelectCaretaker(caretaker)}
               >
                 <Eye className="mr-2 h-4 w-4" />
-                <span>Ver perfil</span>
+                <span>View Profile</span>
               </DropdownMenuItem>
             )}
             <DropdownMenuItem className="cursor-pointer">
               <Edit className="mr-2 h-4 w-4" />
-              <span>Editar</span>
+              <span>Edit</span>
             </DropdownMenuItem>
             <DropdownMenuItem className="cursor-pointer text-red-600">
               <Trash2 className="mr-2 h-4 w-4 text-red-600" />
-              <span>Eliminar</span>
+              <span>Delete</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -75,4 +73,4 @@ function CaretakerRow({
   );
 }
 
-export default CaretakerRow;
+export default UserRow;

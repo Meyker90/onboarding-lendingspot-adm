@@ -12,7 +12,7 @@ export function Sidebar() {
 
   const { user } = useUserStore();
   if (!user) redirect("/login");
-  const role = user?.role;
+  const role = user?.type;
 
   const pathname = usePathname();
   const sidebarLinks = routes[role];

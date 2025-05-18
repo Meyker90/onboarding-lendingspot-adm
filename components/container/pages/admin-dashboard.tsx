@@ -3,6 +3,7 @@ import { PlusCircle } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { StatsCards } from "@/components/ui/custom/stats-card";
 import { useState } from "react";
+import Link from "next/link";
 
 function AdminDashboard({ user }: { user: User }) {
   const [activeTab, setActiveTab] = useState("overview");
@@ -18,10 +19,11 @@ function AdminDashboard({ user }: { user: User }) {
             Here is a summary of users onboarding and tasks in Lending Spot.
           </p>
         </div>
+        <Link href="/onboarding/new">
         <Button className="text-md">
           <PlusCircle strokeWidth={2.5} className="mr-1 h-4 w-4" />
           New Process
-        </Button>
+        </Button></Link>
       </article>
       <Tabs
         defaultValue={activeTab}

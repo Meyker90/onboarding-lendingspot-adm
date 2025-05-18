@@ -1,9 +1,8 @@
-type Role = "admin" | "user" | "candidate";
+type userType = "admin" | "user" | "candidate";
 
 type Caretaker = {
   id: number;
   name: string;
-  specialty: string;
   experience: string;
   status: string;
   patients: number;
@@ -15,7 +14,11 @@ type User = {
   name: string;
   lastName: string;
   email: string;
-  role: Role;
+  type: userType;
   createdAt: string;
+  experience: string;
+  status: string;
   updatedAt: string;
+  avatar: string;
+  role: string;
 };

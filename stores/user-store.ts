@@ -9,10 +9,14 @@ const mockUser: User = {
   id: "1",
   name: "John",
   lastName: "Doe",
-  email: "john@example.com",
-  role: "admin",
-  createdAt: "2025-01-01T00:00:00.000Z",
-  updatedAt: "2025-01-01T00:00:00.000Z",
+  type: "admin",
+  email: "john.doe@example.com",
+  createdAt: "2023-01-01T00:00:00.000Z",
+  experience: "5 years",
+  status: "Active",
+  updatedAt: "2023-01-01T00:00:00.000Z",
+  avatar: "https://picsum.photos/200",
+  role: "Admin",
 };
 
 export const useUserStore = create<UserStore>((set) => ({

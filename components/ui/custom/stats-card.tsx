@@ -12,7 +12,7 @@ const metrics = {
   activeOnboarding: 6,
   completedThisMonth: 12,
   pendingTasks: 34,
-  averageCompletionTime: "18 días",
+  averageCompletionTime: "18 days",
   onboardingEfficiency: "85%",
   satisfactionRate: "92%",
 };

@@ -8,131 +8,132 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import CaretakerRow from "../ui/custom/caretaker-row";
+import CaretakerRow from "../ui/custom/user-row";
 import { useState } from "react";
+import UserRow from "../ui/custom/user-row";
 
 // Datos de ejemplo
-const mockCuidadores = [
+const mockUsers = [
   {
     id: 1,
     name: "María González",
-    specialty: "Enfermería",
-    experience: "5 años",
-    status: "Activo",
+    role: "Default",
+    experience: "5 years",
+    status: "Active",
     patients: 8,
     avatar: "https://picsum.photos/200",
   },
   {
     id: 2,
     name: "Juan Pérez",
-    specialty: "Fisioterapia",
-    experience: "3 años",
-    status: "Activo",
+    role: "Subadmin",
+    experience: "3 years",
+    status: "Active",
     patients: 6,
     avatar: "https://picsum.photos/200?random=1",
   },
   {
     id: 3,
     name: "Ana Martínez",
-    specialty: "Geriatría",
-    experience: "7 años",
-    status: "Activo",
+    role:"Default",
+    experience: "7 years",
+    status: "Active",
     patients: 10,
     avatar: "https://picsum.photos/200?random=2",
   },
   {
     id: 4,
     name: "Carlos Rodríguez",
-    specialty: "Enfermería",
-    experience: "2 años",
-    status: "De baja",
+    role: "Default",
+    experience: "2 years",
+    status: "Inactive",
     patients: 0,
     avatar: "https://picsum.photos/200?random=3",
   },
   {
     id: 5,
     name: "Laura Sánchez",
-    specialty: "Psicología",
-    experience: "4 años",
-    status: "Activo",
+    role: "Operator",
+    experience: "4 years",
+    status: "Active",
     patients: 12,
     avatar: "https://picsum.photos/200?random=4",
   },
   {
     id: 6,
     name: "Roberto Fernández",
-    specialty: "Auxiliar",
-    experience: "1 año",
-    status: "Activo",
+    role: "Developer",
+    experience: "1 year",
+    status: "Active",
     patients: 5,
     avatar: "https://picsum.photos/200?random=5",
   },
   {
     id: 7,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "Activo",
+    role: "HR",
+    experience: "6 years",
+    status: "Active",
     patients: 9,
     avatar: "https://picsum.photos/200?random=6",
   },
   {
     id: 8,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "Activo",
+    role: "HR",
+    experience: "6 years",
+    status: "Active",
     patients: 9,
     avatar: "https://picsum.photos/200?random=8",
   },
   {
     id: 9,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "Activo",
+    role: "Developer",
+    experience: "6 years",
+    status: "Active",
     patients: 9,
     avatar: "https://picsum.photos/200?random=14",
   },
   {
     id: 10,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "Activo",
+    role: "Developer",
+    experience: "6 years",
+    status: "Active",
     patients: 9,
     avatar: "https://picsum.photos/200?random=6",
   },
   {
     id: 11,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "Activo",
+    role: "Subadmin",
+    experience: "6 years",
+    status: "Active",
     patients: 9,
     avatar: "https://picsum.photos/200?random=9",
   },
   {
     id: 12,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "De baja",
+    role: "Default",
+    experience: "6 years",
+    status: "Inactive",
     patients: 9,
     avatar: "https://picsum.photos/200?random=6",
   },
   {
     id: 13,
     name: "Elena Díaz",
-    specialty: "Enfermería",
-    experience: "6 años",
-    status: "Activo",
+    role: "Default",
+    experience: "6 years",
+    status: "Active",
     patients: 9,
     avatar: "https://picsum.photos/200?random=10",
   },
 ];
 
-export default function CaretakersTable({
+export default function UsersTable({
   limit,
   data,
   onSelectCaretaker,
@@ -154,10 +155,10 @@ export default function CaretakersTable({
     }
   }
 
-  const caretakers = data || mockCuidadores;
+  const users = data || mockUsers;
   const displayData = limit
-    ? caretakers.slice(0, limit)
-    : caretakers.slice(minSlice, maxSlice);
+    ? users.slice(0, limit)
+    : users.slice(minSlice, maxSlice);
 
   return (
     <div>
@@ -165,20 +166,18 @@ export default function CaretakersTable({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Cuidador</TableHead>
-              <TableHead>Especialidad</TableHead>
-              <TableHead>Experiencia</TableHead>
-              <TableHead>Estado</TableHead>
-              <TableHead>Pacientes</TableHead>
+              <TableHead>Name</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead>Expertise</TableHead>
+              <TableHead>Status</TableHead>
               <TableHead className="text-right">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {displayData.map((caretaker) => (
-              <CaretakerRow
-                key={caretaker.id}
-                caretaker={caretaker}
-                onSelectCaretaker={onSelectCaretaker}
+            {displayData.map((user) => (
+              <UserRow
+                key={user.id}
+                user={user}
               />
             ))}
           </TableBody>
@@ -192,7 +191,7 @@ export default function CaretakersTable({
             variant="outline"
             size="sm"
           >
-            Anterior
+            Previous
           </Button>
           <Button
             disabled={displayData.length < 8}
@@ -200,7 +199,7 @@ export default function CaretakersTable({
             variant="outline"
             size="sm"
           >
-            Siguiente
+            Next
           </Button>
         </div>
       )}

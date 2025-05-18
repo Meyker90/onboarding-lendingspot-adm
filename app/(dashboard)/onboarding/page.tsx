@@ -11,8 +11,8 @@ function OnboardingPage() {
   if (!user) redirect("/login");
   return (
     <section>
-      {user.role === "admin" && <AdminOnboarding />}
-      {user.role === "candidate" && <CandidateOnboarding />}
+      {user.type === "admin" && <AdminOnboarding />}
+      {user.type === "candidate" && <CandidateOnboarding />}
     </section>
   );
 }

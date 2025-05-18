@@ -12,9 +12,9 @@ export default function Home() {
 
   return (
     <section>
-      {user.role === "admin" && <AdminDashboard user={user} />}
-      {user.role === "user" && <UserDashboard user={user} />}
-      {user.role === "candidate" && <CandidateDashboard user={user} />}
+      {user.type === "admin" && <AdminDashboard user={user} />}
+      {user.type === "user" && <UserDashboard user={user} />}
+      {user.type === "candidate" && <CandidateDashboard user={user} />}
     </section>
   );
 }
