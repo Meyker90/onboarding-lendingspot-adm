@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ERP Vita",
-  description: "Gestión de cuidadores y hogares de ancianos",
+  title: "Lending Spot",
+  description: "Manadgment of loans and lending processes",
 };
 
 export default function RootLayout({
