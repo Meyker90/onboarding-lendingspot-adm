@@ -545,67 +545,7 @@ function ProfessionalInfoForm() {
             <option value="distributed">Distributed during the year</option>
           </select>
         </div>
-        <div className="space-y-2">
-          <label
-            htmlFor="equipment-needs"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-          >
-            Equipment Needs
-          </label>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex items-center space-x-2">
-              <input
-                id="laptop"
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-                defaultChecked
-              />
-              <label
-                htmlFor="laptop"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >
-                Laptop
-              </label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <input
-                id="monitor"
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-                defaultChecked
-              />
-              <label
-                htmlFor="monitor"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >
-                Monitor External
-              </label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <input
-                id="keyboard"
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-              />
-            </div>
-          </div>
-        </div>
-        <div className="space-y-2">
-          <label
-            htmlFor="additional-comments"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-          >
-            Additional Comments
-          </label>
-          <textarea
-            id="additional-comments"
-            className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            placeholder="Any additional information you want to share"
-          />
-        </div>
         <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-6">
-          <h2 className="text-2xl font-semibold">Offer Details Form</h2>
-
           <hr className="my-4 border-gray-300" />
           <h3 className="text-lg font-bold text-gray-700">Compensation</h3>
           <Label>Compensation Type</Label>
@@ -618,9 +558,14 @@ function ProfessionalInfoForm() {
                 ]}
                 onChange={(value) => handleChange("compensationType", value)}
               /> */}
-          <Select>
+          <Select
+            onValueChange={(e) => {
+              console.log(e);
+              handleChange("compensationType", e);
+            }}
+          >
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Theme" />
+              <SelectValue placeholder="Select Compensation Type" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="Salary and Bonus">Salary and Bonus</SelectItem>
@@ -651,9 +596,9 @@ function ProfessionalInfoForm() {
                 ]}
                 onChange={(value) => handleChange("hasBonus", value)}
               /> */}
-              <Select>
+              <Select onValueChange={(value) => handleChange("hasBonus", value)}>
                 <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Theme" />
+                  <SelectValue placeholder="Select Bonus Type" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="Yes">Yes</SelectItem>
@@ -676,9 +621,9 @@ function ProfessionalInfoForm() {
                     ]}
                     onChange={(value) => handleChange("bonusType", value)}
                   /> */}
-                  <Select>
+                  <Select onValueChange={(e) => handleChange("bonusType", e)}>
                     <SelectTrigger className="w-[180px]">
-                      <SelectValue placeholder="Theme" />
+                      <SelectValue placeholder="Select Bonus Type" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Tiered Bonus">Tiered Bonus</SelectItem>
@@ -720,9 +665,9 @@ function ProfessionalInfoForm() {
             ]}
             onChange={(value) => handleChange("remote", value)}
           /> */}
-          <Select>
+          <Select onValueChange={(e) => handleChange("remote", e)}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Theme" />
+              <SelectValue placeholder="Remote Employee" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="Yes">Yes</SelectItem>
@@ -740,9 +685,9 @@ function ProfessionalInfoForm() {
             ]}
             onChange={(value) => handleChange("shippingAddress", value)}
           /> */}
-          <Select>
+          <Select onValueChange={(e) => handleChange("shippingAddress", e)}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Theme" />
+              <SelectValue placeholder="Shipping Address" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="Home">Home</SelectItem>
@@ -762,9 +707,9 @@ function ProfessionalInfoForm() {
             ]}
             onChange={(value) => handleChange("customTitle", value)}
           /> */}
-          <Select>
+          <Select onValueChange={(value) => handleChange("customTitle", value)}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Theme" />
+              <SelectValue placeholder="Custom Title" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="Yes">Yes</SelectItem>
@@ -808,9 +753,9 @@ function ProfessionalInfoForm() {
             ]}
             onChange={(value) => handleChange("federalTaxStatus", value)}
           /> */}
-          <Select>
+          <Select onValueChange={(value) => handleChange("federalTaxStatus", value)}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Theme" />
+              <SelectValue placeholder="Federal Tax Status" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="W-2">W-2</SelectItem>
