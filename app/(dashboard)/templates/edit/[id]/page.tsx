@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
 
-export default function EditTemplatePage({ params }: { params: { id: string } }) {
+export default function EditTemplatePage({ params }: { params: { id: any } }) {
   return (
     <div className="container mx-auto">
       <div className="mb-8">
