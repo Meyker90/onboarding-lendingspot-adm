@@ -12,10 +12,8 @@ import { Button } from "../button";
 
 function UserRow({
   user,
-  onSelectCaretaker,
 }: {
   user: User;
-  onSelectCaretaker?: (user: User) => void;
 }) {
   return (
     <TableRow className="select-text">
@@ -50,14 +48,12 @@ function UserRow({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            {onSelectCaretaker && (
               <DropdownMenuItem
                 className="cursor-pointer"
               >
                 <Eye className="mr-2 h-4 w-4" />
                 <span>View Profile</span>
               </DropdownMenuItem>
-            )}
             <DropdownMenuItem className="cursor-pointer">
               <Edit className="mr-2 h-4 w-4" />
               <span>Edit</span>

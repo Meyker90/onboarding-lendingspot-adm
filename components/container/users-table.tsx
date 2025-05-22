@@ -139,7 +139,7 @@ export default function UsersTable({
   onSelectCaretaker,
 }: {
   limit?: number;
-  data?: Caretaker[];
+  data?: User[];
   onSelectCaretaker?: (caretaker: Caretaker) => void;
 }) {
   const [page, setPage] = useState(1);
@@ -174,7 +174,7 @@ export default function UsersTable({
           </TableHeader>
           <TableBody>
             {displayData.map((user) => (
-              <UserRow key={user.id} user={user} />
+              <UserRow user={user} />
             ))}
           </TableBody>
         </Table>
