@@ -23,7 +23,7 @@ function Page() {
             Manage users, roles and permissions from one place.
           </p>
         </div>
-        <Link href="/onboarding/new">
+        <Link href="/users/new">
           <Button className="text-md">
             <UserPlus strokeWidth={2.5} className="mr-1 h-4 w-4" />
             New User
