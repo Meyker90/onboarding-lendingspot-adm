@@ -19,13 +19,13 @@ import { Loader2, Save } from "lucide-react"
 const mockTemplates: Record<string, ProcessTemplate> = {
   "1": {
     id: "1",
-    name: "Onboarding para Desarrolladores",
-    role: "Desarrollador",
+    name: "Sales Manager Onboarding",
+    role: "Sales Manager",
     stages: [
       {
         id: 1,
-        name: "Bienvenida",
-        description: "Introducción a la empresa",
+        name: "Welcome",
+        description: "Introduction to the company",
         order: 1,
         questions: [],
         documents: [],
@@ -41,8 +41,8 @@ const mockTemplates: Record<string, ProcessTemplate> = {
       },
       {
         id: 2,
-        name: "Documentación",
-        description: "Entrega de documentos necesarios",
+        name: "Documents",
+        description: "Delivery of necessary documents",
         order: 2,
         questions: [],
         documents: [],
@@ -64,12 +64,22 @@ const mockTemplates: Record<string, ProcessTemplate> = {
   },
   "2": {
     id: "2",
-    name: "Onboarding para Diseñadores",
-    role: "Diseñador UX/UI",
+    name: "Marketing Onboarding",
+    role: "Marketing Manager",
     stages: [],
     createdAt: new Date(2023, 8, 22),
     updatedAt: new Date(),
     status: ProcessStatus.ACTIVE,
+    isDefault: false,
+  },
+  "3": {
+    id: "3",
+    name: "Sales Executive Onboarding",
+    role: "Sales Executive",
+    stages: [],
+    createdAt: new Date(2023, 10, 5),
+    updatedAt: new Date(),
+    status: ProcessStatus.PAUSED,
     isDefault: false,
   },
 }
@@ -213,7 +223,7 @@ export function TemplateForm({ templateId }: TemplateFormProps) {
                     name="role"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Rol (Opcional)</FormLabel>
+                        <FormLabel>Role (Optional)</FormLabel>
                         <FormControl>
                           <Input placeholder="Ex: Developer, Designer, etc." {...field} />
                         </FormControl>

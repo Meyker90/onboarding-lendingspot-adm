@@ -8,6 +8,7 @@ import {
   User,
   Users2,
   UserSquareIcon,
+  LayoutList
 } from "lucide-react";
 
 export const routes = {
@@ -21,6 +22,11 @@ export const routes = {
       href: "/onboarding",
       icon: FileText,
       text: "Onboardings",
+    },
+    {
+      href: "/templates",
+      icon: LayoutList,
+      text: "Templates",
     },
     {
       href: "/tasks",
