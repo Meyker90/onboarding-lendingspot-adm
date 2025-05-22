@@ -371,13 +371,13 @@ function ProfessionalInfoForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Offer Details</CardTitle>
+        <CardTitle className="text-lg font-bold">Offer Details</CardTitle>
         <CardDescription>
           Enter your professional experience and skills
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="space-y-2">
+        {/* <div className="space-y-2">
           <label
             htmlFor="education"
             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
@@ -544,8 +544,8 @@ function ProfessionalInfoForm() {
             <option value="autumn">Autumn (September - October)</option>
             <option value="distributed">Distributed during the year</option>
           </select>
-        </div>
-        <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-6">
+        </div> */}
+        <form onSubmit={handleSubmit} className="space-y-6">
           <hr className="my-4 border-gray-300" />
           <h3 className="text-lg font-bold text-gray-700">Compensation</h3>
           <Label>Compensation Type</Label>
@@ -596,7 +596,9 @@ function ProfessionalInfoForm() {
                 ]}
                 onChange={(value) => handleChange("hasBonus", value)}
               /> */}
-              <Select onValueChange={(value) => handleChange("hasBonus", value)}>
+              <Select
+                onValueChange={(value) => handleChange("hasBonus", value)}
+              >
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Select Bonus Type" />
                 </SelectTrigger>
@@ -753,7 +755,9 @@ function ProfessionalInfoForm() {
             ]}
             onChange={(value) => handleChange("federalTaxStatus", value)}
           /> */}
-          <Select onValueChange={(value) => handleChange("federalTaxStatus", value)}>
+          <Select
+            onValueChange={(value) => handleChange("federalTaxStatus", value)}
+          >
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Federal Tax Status" />
             </SelectTrigger>
@@ -809,9 +813,9 @@ function ProfessionalInfoForm() {
             </div>
           ))}
 
-          <Button type="submit" disabled>
+          {/* <Button type="submit" disabled>
             Save Offer Details
-          </Button>
+          </Button> */}
         </form>
       </CardContent>
       <CardFooter className="flex justify-between">
