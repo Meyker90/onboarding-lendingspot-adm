@@ -55,7 +55,7 @@ export default function ProfilePage() {
     department: "Technology",
     startDate: "2023-05-15",
     manager: "Carlos Rodríguez",
-    avatar: "/placeholder.svg?height=128&width=128",
+    avatar: "https://xsgames.co/randomusers/assets/avatars/male/30.jpg",
     onboardingProgress: 65,
     bio: "Salesman, I love to talk about the latest technology trends and innovations. I am always looking for new ways to improve my skills and knowledge.",
     skills: [
@@ -83,14 +83,14 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="flex-1 space-y-4">
+    <div className="flex-1 space-y-7">
       <article className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Onboarding Dashboard
+            Your Profile
           </h1>
           <p className="text-muted-foreground">
-            Manage and supervise all onboarding processes for new employees
+            Edit your profile details and preferences
           </p>
         </div>
         <div className="flex items-center gap-2">

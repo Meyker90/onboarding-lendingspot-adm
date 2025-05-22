@@ -12,9 +12,9 @@ import {
 import { Progress } from "@/components/ui/progress";
 
 function CandidateDashboard({ user }: { user: User }) {
-  const progress = 40;
+  const progress = 65;
   const totalPhases = 5;
-  const completedPhases = 2;
+  const completedPhases = 3;
 
   return (
     <>

@@ -21,7 +21,7 @@ const mockUsers = [
     experience: "5 years",
     status: "Active",
     patients: 8,
-    avatar: "https://picsum.photos/200",
+    avatar: "https://xsgames.co/randomusers/avatar.php?g=female",
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ const mockUsers = [
     experience: "3 years",
     status: "Active",
     patients: 6,
-    avatar: "https://picsum.photos/200?random=1",
+    avatar: "https://xsgames.co/randomusers/avatar.php?g=male",
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ const mockUsers = [
     experience: "7 years",
     status: "Active",
     patients: 10,
-    avatar: "https://picsum.photos/200?random=2",
+    avatar: "https://xsgames.co/randomusers/avatar.php?g=female",
   },
   {
     id: 4,
@@ -162,14 +162,14 @@ export default function UsersTable({
   return (
     <div>
       <div className="rounded-md border">
-        <Table>
+        <Table className="">
           <TableHeader>
-            <TableRow>
+            <TableRow className="">
               <TableHead>Name</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Expertise</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead className="text-right">Acciones</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

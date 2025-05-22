@@ -22,7 +22,7 @@ export function Sidebar() {
   return (
     <div className="bg-background border-r h-screen p-4">
       <div className="flex items-center gap-2 mt-4 mb-8">
-        <Image src="/text-logo.png" alt="Logo" width={200} height={150} />
+        <Image src="/text-logo.png" alt="Logo" width={200} height={32} />
       </div>
       <nav className="space-y-2">
         {sidebarLinks.map((link) => (

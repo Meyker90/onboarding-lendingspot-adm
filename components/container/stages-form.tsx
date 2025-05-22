@@ -70,11 +70,11 @@ export function StageForm({ stage, onSave, onCancel }: StageFormProps) {
     <div className="space-y-6">
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="mb-4">
-          <TabsTrigger value="details">Detalles</TabsTrigger>
-          <TabsTrigger value="questions">Preguntas</TabsTrigger>
-          <TabsTrigger value="documents">Documentos</TabsTrigger>
-          <TabsTrigger value="approval">Aprobación</TabsTrigger>
-          <TabsTrigger value="tasks">Tareas</TabsTrigger>
+          <TabsTrigger value="details">Details</TabsTrigger>
+          <TabsTrigger value="questions">Questions</TabsTrigger>
+          <TabsTrigger value="documents">Documents</TabsTrigger>
+          <TabsTrigger value="approval">Approval</TabsTrigger>
+          <TabsTrigger value="tasks">Tasks</TabsTrigger>
         </TabsList>
 
         <TabsContent value="details">
@@ -85,15 +85,15 @@ export function StageForm({ stage, onSave, onCancel }: StageFormProps) {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nombre de la Etapa</FormLabel>
+                    <FormLabel>Stage Name</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Ej: Bienvenida, Documentación, etc."
+                        placeholder="e.g. Welcome, Documentation, etc."
                         {...field}
                       />
                     </FormControl>
                     <FormDescription>
-                      Nombre descriptivo para identificar esta etapa
+                      Descriptive name for identifying this stage
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -105,16 +105,16 @@ export function StageForm({ stage, onSave, onCancel }: StageFormProps) {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Descripción (Opcional)</FormLabel>
+                    <FormLabel>Description (Optional)</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Describe el propósito de esta etapa..."
+                        placeholder="Describe the purpose of this stage..."
                         {...field}
                         value={field.value || ""}
                       />
                     </FormControl>
                     <FormDescription>
-                      Breve descripción del propósito de esta etapa
+                      Brief description of the purpose of this stage
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -126,12 +126,12 @@ export function StageForm({ stage, onSave, onCancel }: StageFormProps) {
                 name="limit_time"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tiempo Límite (horas)</FormLabel>
+                    <FormLabel>Time Limit (hours)</FormLabel>
                     <FormControl>
                       <Input type="number" min={1} {...field} />
                     </FormControl>
                     <FormDescription>
-                      Tiempo máximo para completar esta etapa (en horas)
+                      Maximum time to complete this stage (in hours)
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -150,10 +150,9 @@ export function StageForm({ stage, onSave, onCancel }: StageFormProps) {
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel>Etapa Opcional</FormLabel>
+                      <FormLabel>Optional Stage</FormLabel>
                       <FormDescription>
-                        Si está marcada, esta etapa no será obligatoria para
-                        completar el proceso
+                        If checked, this stage will not be mandatory to complete the process
                       </FormDescription>
                     </div>
                   </FormItem>

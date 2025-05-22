@@ -57,9 +57,19 @@ export const routes = {
       text: "Resumen",
     },
     {
+      href: "/onboarding",
+      icon: FileText,
+      text: "Onboarding",
+    },
+    {
       href: "/tasks",
       icon: CheckCircle,
-      text: "Tareas",
+      text: "Tasks",
+    },
+    {
+      href: "/profile",
+      icon: User,
+      text: "Profile",
     },
   ],
 };

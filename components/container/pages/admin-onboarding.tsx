@@ -46,7 +46,7 @@ const departmentStats = [
   { name: "Finance", count: 4, completionRate: 50 },
 ];
 
-const onboardingData = [
+export const onboardingData = [
   {
     id: 1,
     name: "Ana Martínez",
@@ -140,11 +140,12 @@ function AdminOnboarding() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-         <Link href="/onboarding/new">
-          <Button className="text-md">
-            <PlusCircle strokeWidth={2.5} className="mr-1 h-4 w-4" />
-            New Process
-          </Button></Link>
+          <Link href="/onboarding/new">
+            <Button className="text-md">
+              <PlusCircle strokeWidth={2.5} className="mr-1 h-4 w-4" />
+              New Process
+            </Button>
+          </Link>
         </div>
       </article>
       <Tabs defaultValue="all" className="space-y-4 mt-7">
@@ -179,7 +180,7 @@ function AdminOnboarding() {
           </div>
         </div>
 
-       <TabsContent value="all" className="space-y-4">
+        <TabsContent value="all" className="space-y-4">
           <div className="grid gap-4">
             {onboardingData.map((employee) => (
               <EmployeeOnboardingCard key={employee.id} employee={employee} />
@@ -254,35 +255,7 @@ function AdminOnboarding() {
           </div>
         </TabsContent>
       </Tabs>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="md:col-span-2 lg:col-span-4">
-          <CardHeader>
-            <CardTitle>Department Distribution</CardTitle>
-            <CardDescription>
-              Distribution and completion rates by department
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {departmentStats.map((dept) => (
-                <div key={dept.name} className="flex items-center">
-                  <div className="w-[150px] font-medium">{dept.name}</div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <Progress value={dept.completionRate} className="h-2" />
-                      <span className="text-sm text-muted-foreground w-[40px]">
-                        {dept.completionRate}%
-                      </span>
-                    </div>
-                  </div>
-                  <div className="w-[50px] text-right text-sm text-muted-foreground">
-                    {dept.count}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7 pb-5">
         <Card className="md:col-span-2 lg:col-span-3">
           <CardHeader>
             <CardTitle>High Priority Tasks</CardTitle>
@@ -389,14 +362,42 @@ function AdminOnboarding() {
             </Button>
           </CardFooter>
         </Card>
+        <Card className="md:col-span-2 lg:col-span-4 border-none shadow-none">
+          <CardHeader>
+            <CardTitle>Department Distribution</CardTitle>
+            <CardDescription>
+              Distribution and completion rates by department
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {departmentStats.map((dept) => (
+                <div key={dept.name} className="flex items-center">
+                  <div className="w-[150px] font-medium">{dept.name}</div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <Progress value={dept.completionRate} className="h-2" />
+                      <span className="text-sm text-muted-foreground w-[40px]">
+                        {dept.completionRate}%
+                      </span>
+                    </div>
+                  </div>
+                  <div className="w-[50px] text-right text-sm text-muted-foreground">
+                    {dept.count}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+        
       </div>
     </>
   );
 }
 
 export default AdminOnboarding;
-
-function EmployeeOnboardingCard({ employee }) {
+ export function EmployeeOnboardingCard({ employee }) {
   const getStatusColor = (status) => {
     switch (status) {
       case "In Progress":
@@ -437,7 +438,7 @@ function EmployeeOnboardingCard({ employee }) {
             </div>
             <div>
               <Link
-                href={`/admin/employees/${employee.id}`}
+                href={`employee/${employee.id}`}
                 className="font-medium hover:underline"
               >
                 {employee.name}
@@ -499,7 +500,7 @@ function EmployeeOnboardingCard({ employee }) {
 
         <div className="mt-4 flex justify-between">
           <Button variant="outline" size="sm" asChild>
-            <Link href={`/admin/employees/${employee.id}`}>View Details</Link>
+            <Link href={`employee/${employee.id}`}>View Details</Link>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

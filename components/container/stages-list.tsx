@@ -70,20 +70,20 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-medium">Etapas del Proceso</h3>
+        <h3 className="text-lg font-medium">Stages</h3>
         <Button onClick={onAddStage} className="flex items-center gap-2">
           <PlusCircle className="h-4 w-4" />
-          Añadir Etapa
+          Add Stage
         </Button>
       </div>
 
       {stages.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-10">
-            <p className="text-muted-foreground mb-4">No hay etapas definidas para este proceso</p>
+            <p className="text-muted-foreground mb-4">No stages defined for this process</p>
             <Button onClick={onAddStage} variant="outline" className="flex items-center gap-2">
               <PlusCircle className="h-4 w-4" />
-              Añadir Primera Etapa
+              Add First Stage
             </Button>
           </CardContent>
         </Card>
@@ -117,7 +117,7 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                     disabled={index === 0}
                   >
                     <ChevronUp className="h-4 w-4" />
-                    <span className="sr-only">Mover arriba</span>
+                    <span className="sr-only">Move Up</span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -129,7 +129,7 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                     disabled={index === stages.length - 1}
                   >
                     <ChevronDown className="h-4 w-4" />
-                    <span className="sr-only">Mover abajo</span>
+                    <span className="sr-only">Move Down</span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -140,7 +140,7 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                     }}
                   >
                     <Edit className="h-4 w-4" />
-                    <span className="sr-only">Editar</span>
+                    <span className="sr-only">Edit</span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -151,7 +151,7 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                     }}
                   >
                     <Trash2 className="h-4 w-4" />
-                    <span className="sr-only">Eliminar</span>
+                    <span className="sr-only">Delete</span>
                   </Button>
                 </div>
               </div>
@@ -168,7 +168,7 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                 ) : (
                   <div className="space-y-6">
                     <div>
-                      <h5 className="font-medium mb-2">Preguntas</h5>
+                      <h5 className="font-medium mb-2">Questions</h5>
                       {stage.questions && stage.questions.length > 0 ? (
                         <div className="space-y-2">
                           {stage.questions.map((question) => (
@@ -186,12 +186,12 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                           ))}
                         </div>
                       ) : (
-                        <p className="text-muted-foreground text-sm">No hay preguntas definidas</p>
+                        <p className="text-muted-foreground text-sm">No questions defined</p>
                       )}
                     </div>
 
                     <div>
-                      <h5 className="font-medium mb-2">Documentos Requeridos</h5>
+                      <h5 className="font-medium mb-2">Required Documents</h5>
                       {stage.documents && stage.documents.length > 0 ? (
                         <div className="space-y-2">
                           {stage.documents.map((doc) => (
@@ -209,26 +209,26 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
                           ))}
                         </div>
                       ) : (
-                        <p className="text-muted-foreground text-sm">No hay documentos requeridos</p>
+                        <p className="text-muted-foreground text-sm">No required documents</p>
                       )}
                     </div>
 
                     <div>
-                      <h5 className="font-medium mb-2">Aprobación</h5>
+                      <h5 className="font-medium mb-2">Approval</h5>
                       {stage.approval ? (
                         <div className="border rounded-md p-3">
-                          <p>Requiere aprobación</p>
+                          <p>Requires approval</p>
                           <p className="text-sm text-muted-foreground">
-                            Tiempo límite: {stage.approval.limit_time} horas
+                             Limit time: {stage.approval.limit_time} hours
                           </p>
                         </div>
                       ) : (
-                        <p className="text-muted-foreground text-sm">No requiere aprobación</p>
+                        <p className="text-muted-foreground text-sm">No approval required</p>
                       )}
                     </div>
 
                     <Button onClick={() => handleEditStage(stage)} variant="outline" className="w-full">
-                      Editar Etapa
+                      Edit Stage
                     </Button>
                   </div>
                 )}
@@ -241,15 +241,15 @@ export function StagesList({ stages, onAddStage, onUpdateStage, onRemoveStage, o
       <AlertDialog open={deleteStageId !== null} onOpenChange={(open) => !open && setDeleteStageId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta acción eliminará la etapa y todos sus contenidos. Esta acción no se puede deshacer.
+              This action will delete the stage and all its contents. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={confirmDeleteStage} className="bg-destructive text-destructive-foreground">
-              Eliminar
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

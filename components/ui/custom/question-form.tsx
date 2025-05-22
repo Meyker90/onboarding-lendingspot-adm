@@ -160,7 +160,7 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-medium mb-4">Preguntas</h3>
+        <h3 className="text-lg font-medium mb-4">Questions</h3>
 
         <Form {...form}>
           <form className="space-y-6">
@@ -169,9 +169,9 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
               name="text"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Texto de la Pregunta</FormLabel>
+                  <FormLabel>Question Text</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ej: ¿Cuál es tu experiencia previa?" {...field} />
+                    <Input placeholder="e.g. What is your previous experience?" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -183,22 +183,22 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tipo de Pregunta</FormLabel>
+                  <FormLabel>Question Type</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Selecciona un tipo" />
+                        <SelectValue placeholder="Select a type" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value={QuestionType.TEXT}>Texto</SelectItem>
-                      <SelectItem value={QuestionType.MULTIPLE_CHOICE}>Opción Múltiple</SelectItem>
+                      <SelectItem value={QuestionType.TEXT}>Text</SelectItem>
+                      <SelectItem value={QuestionType.MULTIPLE_CHOICE}>Multiple Choice</SelectItem>
                       <SelectItem value={QuestionType.CHECKBOX}>Casillas de Verificación</SelectItem>
                       <SelectItem value={QuestionType.DATE}>Fecha</SelectItem>
-                      <SelectItem value={QuestionType.FILE}>Archivo</SelectItem>
+                      <SelectItem value={QuestionType.FILE}>File</SelectItem>
                     </SelectContent>
                   </Select>
-                  <FormDescription>El tipo de respuesta que se espera para esta pregunta</FormDescription>
+                  <FormDescription>The type of response expected for this question</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -206,8 +206,8 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
 
             {needsOptions && (
               <div className="space-y-3">
-                <FormLabel>Opciones</FormLabel>
-                <FormDescription>Añade las opciones para esta pregunta</FormDescription>
+                <FormLabel>Options</FormLabel>
+                <FormDescription>Add options for this question</FormDescription>
 
                 {options.map((option, index) => (
                   <div key={index} className="flex items-center gap-2">
@@ -218,14 +218,14 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
                     />
                     <Button type="button" variant="ghost" size="icon" onClick={() => removeOption(index)}>
                       <X className="h-4 w-4" />
-                      <span className="sr-only">Eliminar opción</span>
+                      <span className="sr-only">Remove Option</span>
                     </Button>
                   </div>
                 ))}
 
                 <Button type="button" variant="outline" size="sm" onClick={addOption} className="mt-2">
                   <Plus className="h-4 w-4 mr-2" />
-                  Añadir Opción
+                  Add Option
                 </Button>
               </div>
             )}
@@ -239,9 +239,9 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
                     <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>Pregunta Obligatoria</FormLabel>
+                    <FormLabel>Required Question</FormLabel>
                     <FormDescription>
-                      Si está marcada, esta pregunta debe ser respondida para completar la etapa
+                      If checked, this question must be answered to complete the stage
                     </FormDescription>
                   </div>
                 </FormItem>
@@ -255,7 +255,7 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
                 </Button>
               )}
               <Button type="button" onClick={form.handleSubmit(onSubmit)}>
-                {editingQuestionId ? "Actualizar Pregunta" : "Añadir Pregunta"}
+                {editingQuestionId ? "Update Question" : "Add Question"}
               </Button>
             </div>
           </form>
@@ -263,15 +263,15 @@ export function QuestionForm({ stage, onUpdateStage }: QuestionFormProps) {
       </div>
 
       <div>
-        <h4 className="font-medium mb-4">Preguntas Configuradas</h4>
+        <h4 className="font-medium mb-4">Configured Questions</h4>
 
         {questions.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-10">
-              <p className="text-muted-foreground mb-4">No hay preguntas configuradas</p>
+              <p className="text-muted-foreground mb-4">No questions configured</p>
               <Button onClick={() => form.setFocus("text")} variant="outline" className="flex items-center gap-2">
                 <PlusCircle className="h-4 w-4" />
-                Añadir Primera Pregunta
+                Add First Question
               </Button>
             </CardContent>
           </Card>
