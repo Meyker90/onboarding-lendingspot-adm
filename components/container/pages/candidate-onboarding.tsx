@@ -15,6 +15,15 @@ import {
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 export default function OnboardingPage() {
   const [activeTab, setActiveTab] = useState("personal");
@@ -308,6 +317,57 @@ function PersonalInfoForm() {
 }
 
 function ProfessionalInfoForm() {
+  const [form, setForm] = useState({
+    compensationType: "",
+    salaryAmount: "",
+    hasBonus: "",
+    bonusType: "",
+    reportsTo: "",
+    targetStartDate: "",
+    remote: "",
+    equipment: "",
+    laptopOption: "",
+    docking: "",
+    monitors: "",
+    monitorCount: "",
+    phone: "",
+    shippingAddress: "",
+    equipmentNotes: "",
+    customTitle: "",
+    customTitleDescription: "",
+    overrideType: "",
+    branch: "",
+    companyName: "",
+    federalTaxStatus: "",
+    assignedHRId: "",
+    itServices: [] as string[],
+    equipmentRequested: [] as string[],
+  });
+
+  const [availableServices, setAvailableServices] = useState<
+    { value: string; label: string }[]
+  >([]);
+  const [availableEquipment, setAvailableEquipment] = useState<
+    { value: string; label: string }[]
+  >([]);
+
+  const handleChange = (name: string, value: string | string[]) => {
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleDateChange = ([selectedDate]: Date[]) => {
+    const formattedDate = selectedDate
+      ? selectedDate.toISOString().split("T")[0]
+      : "";
+    setForm((prev) => ({ ...prev, targetStartDate: formattedDate }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+  };
+
+  const isSalary = form.compensationType === "Salary and Bonus";
+
   return (
     <Card>
       <CardHeader>
@@ -527,25 +587,6 @@ function ProfessionalInfoForm() {
                 type="checkbox"
                 className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
               />
-              <label
-                htmlFor="keyboard"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >
-                Keyboard External
-              </label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <input
-                id="mouse"
-                type="checkbox"
-                className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-              />
-              <label
-                htmlFor="mouse"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-              >
-                Mouse External
-              </label>
             </div>
           </div>
         </div>
@@ -562,6 +603,271 @@ function ProfessionalInfoForm() {
             placeholder="Any additional information you want to share"
           />
         </div>
+        <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-6">
+          <h2 className="text-2xl font-semibold">Offer Details Form</h2>
+
+          <hr className="my-4 border-gray-300" />
+          <h3 className="text-lg font-bold text-gray-700">Compensation</h3>
+          <Label>Compensation Type</Label>
+          {/* <Select
+                placeholder="Select Compensation Type"
+                options={[
+                  { value: "Salary and Bonus", label: "Salary and Bonus" },
+                  { value: "Commission Only (W2)", label: "Commission Only (W2)" },
+                  { value: "Commission Only (1099)", label: "Commission Only (1099)" }
+                ]}
+                onChange={(value) => handleChange("compensationType", value)}
+              /> */}
+          <Select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Theme" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Salary and Bonus">Salary and Bonus</SelectItem>
+              <SelectItem value="Commission Only (W2)">
+                Commission Only (W2)
+              </SelectItem>
+              <SelectItem value="Commission Only (1099)">
+                Commission Only (1099)
+              </SelectItem>
+            </SelectContent>
+          </Select>
+          {isSalary && (
+            <>
+              <Label>Monthly Salary</Label>
+              <Input
+                placeholder="Monthly Salary"
+                value={form.salaryAmount}
+                onChange={(e) => handleChange("salaryAmount", e.target.value)}
+                required
+              />
+
+              <Label>Bonus or Override?</Label>
+              {/* <Select
+                placeholder="Bonus or Override?"
+                options={[
+                  { value: "Yes", label: "Yes" },
+                  { value: "No", label: "No" },
+                ]}
+                onChange={(value) => handleChange("hasBonus", value)}
+              /> */}
+              <Select>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Theme" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Yes">Yes</SelectItem>
+                  <SelectItem value="No">No</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {form.hasBonus === "Yes" && (
+                <>
+                  <Label>Bonus Type</Label>
+                  {/* <Select
+                    placeholder="Bonus Type"
+                    options={[
+                      { value: "Tiered Bonus", label: "Tiered Bonus" },
+                      { value: "Per file Bonus", label: "Per file Bonus" },
+                      {
+                        value: "Override on Another Employee",
+                        label: "Override on Another Employee",
+                      },
+                    ]}
+                    onChange={(value) => handleChange("bonusType", value)}
+                  /> */}
+                  <Select>
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="Theme" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Tiered Bonus">Tiered Bonus</SelectItem>
+                      <SelectItem value="Per file Bonus">
+                        Per file Bonus
+                      </SelectItem>
+                      <SelectItem value="Override on Another Employee">
+                        Override on Another Employee
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </>
+              )}
+            </>
+          )}
+
+          <hr className="my-4 border-gray-300" />
+          <h3 className="text-lg font-bold text-gray-700">Logistics</h3>
+          <Label>Reports To</Label>
+          <Input
+            placeholder="Hiring Manager Name"
+            value={form.reportsTo}
+            onChange={(e) => handleChange("reportsTo", e.target.value)}
+          />
+
+          {/* <DatePicker
+            id="targetStartDate"
+            label="Target Start Date"
+            placeholder="YYYY-MM-DD"
+            onChange={handleDateChange}
+          /> */}
+
+          <Label>Remote Employee?</Label>
+          {/* <Select
+            placeholder="Remote Employee?"
+            options={[
+              { value: "Yes", label: "Yes" },
+              { value: "No", label: "No" },
+            ]}
+            onChange={(value) => handleChange("remote", value)}
+          /> */}
+          <Select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Theme" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Yes">Yes</SelectItem>
+              <SelectItem value="No">No</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <Label>Shipping Address</Label>
+          {/* <Select
+            placeholder="Shipping Address"
+            options={[
+              { value: "Home", label: "Employee's Home Address" },
+              { value: "Corporate", label: "Corporate Office" },
+              { value: "Branch", label: "Branch Office" },
+            ]}
+            onChange={(value) => handleChange("shippingAddress", value)}
+          /> */}
+          <Select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Theme" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Home">Home</SelectItem>
+              <SelectItem value="Corporate">Corporate</SelectItem>
+              <SelectItem value="Branch">Branch</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <hr className="my-4 border-gray-300" />
+          <h3 className="text-lg font-bold text-gray-700">Other Information</h3>
+          <Label>Custom Title?</Label>
+          {/* <Select
+            placeholder="Custom Title"
+            options={[
+              { value: "Yes", label: "Yes" },
+              { value: "No", label: "No" },
+            ]}
+            onChange={(value) => handleChange("customTitle", value)}
+          /> */}
+          <Select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Theme" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Yes">Yes</SelectItem>
+              <SelectItem value="No">No</SelectItem>
+            </SelectContent>
+          </Select>
+
+          {form.customTitle === "Yes" && (
+            <>
+              <Label>Enter Custom Title</Label>
+              <Input
+                placeholder="Enter Custom Title"
+                value={form.customTitleDescription}
+                onChange={(e) =>
+                  handleChange("customTitleDescription", e.target.value)
+                }
+              />
+            </>
+          )}
+
+          <Label>Branch (optional)</Label>
+          <Input
+            placeholder="Branch"
+            value={form.branch}
+            onChange={(e) => handleChange("branch", e.target.value)}
+          />
+
+          <Label>Company Name (optional)</Label>
+          <Input
+            placeholder="Company Name"
+            value={form.companyName}
+            onChange={(e) => handleChange("companyName", e.target.value)}
+          />
+
+          <Label>Federal Tax Status</Label>
+          {/* <Select
+            placeholder="Select Federal Tax Status"
+            options={[
+              { value: "W-2", label: "W-2" },
+              { value: "1099", label: "1099" },
+            ]}
+            onChange={(value) => handleChange("federalTaxStatus", value)}
+          /> */}
+          <Select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Theme" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="W-2">W-2</SelectItem>
+              <SelectItem value="1099">1099</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <hr className="my-4 border-gray-300" />
+          <h3 className="text-lg font-bold text-gray-700">
+            IT Services Access
+          </h3>
+          {availableServices.map((service) => (
+            <div key={service.value} className="flex items-center">
+              <input
+                type="checkbox"
+                id={service.value}
+                checked={form.itServices.includes(service.value)}
+                onChange={(e) => {
+                  const updated = e.target.checked
+                    ? [...form.itServices, service.value]
+                    : form.itServices.filter((id) => id !== service.value);
+                  handleChange("itServices", updated);
+                }}
+                className="mr-2"
+                disabled
+              />
+              <label htmlFor={service.value}>{service.label}</label>
+            </div>
+          ))}
+
+          <hr className="my-4 border-gray-300" />
+          <h3 className="text-lg font-bold text-gray-700">
+            Requested Equipment
+          </h3>
+          {availableEquipment.map((eq) => (
+            <div key={eq.value} className="flex items-center">
+              <input
+                type="checkbox"
+                id={eq.value}
+                checked={form.equipmentRequested.includes(eq.value)}
+                onChange={(e) => {
+                  const updated = e.target.checked
+                    ? [...form.equipmentRequested, eq.value]
+                    : form.equipmentRequested.filter((id) => id !== eq.value);
+                  handleChange("equipmentRequested", updated);
+                }}
+                className="mr-2"
+                disabled
+              />
+              <label htmlFor={eq.value}>{eq.label}</label>
+            </div>
+          ))}
+
+          <Button type="submit" disabled>
+            Save Offer Details
+          </Button>
+        </form>
       </CardContent>
       <CardFooter className="flex justify-between">
         <Button variant="outline">Cancel</Button>
