@@ -141,7 +141,7 @@ export function TemplateForm({ templateId }: TemplateFormProps) {
   const addStage = () => {
     const newStage: ProcessStage = {
       id: Date.now(),
-      name: `Nueva Etapa ${stages.length + 1}`,
+      name: `New Stage ${stages.length + 1}`,
       description: "",
       order: stages.length + 1,
       questions: [],

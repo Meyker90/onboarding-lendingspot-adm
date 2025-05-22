@@ -450,9 +450,9 @@ function TaskList({
       <div className="flex h-[200px] w-full items-center justify-center rounded-md border border-dashed">
         <div className="flex flex-col items-center gap-1 text-center">
           <Clock className="h-10 w-10 text-muted-foreground" />
-          <h3 className="text-lg font-medium">No hay tareas</h3>
+          <h3 className="text-lg font-medium">No tasks found</h3>
           <p className="text-sm text-muted-foreground">
-            No se encontraron tareas con los filtros actuales
+            No tasks found with the current filters
           </p>
         </div>
       </div>

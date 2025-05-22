@@ -70,7 +70,7 @@ export function ApprovalForm({ stage, onUpdateStage }: ApprovalFormProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-medium mb-4">Configuración de Aprobación</h3>
+        <h3 className="text-lg font-medium mb-4">Approval Configuration</h3>
 
         <Form {...form}>
           <form className="space-y-6">
@@ -83,9 +83,9 @@ export function ApprovalForm({ stage, onUpdateStage }: ApprovalFormProps) {
                     <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>Requiere Aprobación</FormLabel>
+                    <FormLabel>Requires Approval</FormLabel>
                     <FormDescription>
-                      Si está marcado, esta etapa requerirá aprobación para ser completada
+                      If checked, this stage requires approval to be completed
                     </FormDescription>
                   </div>
                 </FormItem>
@@ -99,12 +99,12 @@ export function ApprovalForm({ stage, onUpdateStage }: ApprovalFormProps) {
                   name="approverId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>ID del Aprobador (Opcional)</FormLabel>
+                      <FormLabel>Approver ID (Optional)</FormLabel>
                       <FormControl>
                         <Input placeholder="ID del usuario aprobador" {...field} value={field.value || ""} />
                       </FormControl>
                       <FormDescription>
-                        ID del usuario que aprobará esta etapa (puede dejarse en blanco para asignar después)
+                        User ID who will approve this stage (can be left blank to assign later)
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -116,12 +116,12 @@ export function ApprovalForm({ stage, onUpdateStage }: ApprovalFormProps) {
                   name="limit_time"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Tiempo Límite para Aprobación (horas)</FormLabel>
+                      <FormLabel>Approval Time Limit (hours)</FormLabel>
                       <FormControl>
                         <Input type="number" min={1} {...field} />
                       </FormControl>
                       <FormDescription>
-                        Tiempo máximo para que el aprobador tome una decisión (en horas)
+                        Maximum time for the approver to make a decision (in hours)
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -132,7 +132,7 @@ export function ApprovalForm({ stage, onUpdateStage }: ApprovalFormProps) {
 
             <div className="flex justify-end">
               <Button type="button" onClick={form.handleSubmit(onSubmit)}>
-                Guardar Configuración
+                Save Configuration
               </Button>
             </div>
           </form>
@@ -140,25 +140,25 @@ export function ApprovalForm({ stage, onUpdateStage }: ApprovalFormProps) {
       </div>
 
       <div>
-        <h4 className="font-medium mb-4">Configuración Actual</h4>
+        <h4 className="font-medium mb-4">Current Configuration</h4>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Estado de Aprobación</CardTitle>
+            <CardTitle className="text-base">Approval Status</CardTitle>
             <CardDescription>
-              {approval ? "Esta etapa requiere aprobación" : "Esta etapa no requiere aprobación"}
+              {approval ? "This stage requires approval" : "This stage does not require approval"}
             </CardDescription>
           </CardHeader>
           {approval && (
             <CardContent>
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-sm font-medium">Aprobador:</span>
+                  <span className="text-sm font-medium">Approver:</span>
                   <span className="text-sm">{approval.approverId || "No asignado"}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm font-medium">Tiempo límite:</span>
-                  <span className="text-sm">{approval.limit_time} horas</span>
+                  <span className="text-sm font-medium">Time limit:</span>
+                  <span className="text-sm">{approval.limit_time} hours</span>
                 </div>
               </div>
             </CardContent>

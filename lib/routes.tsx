@@ -54,7 +54,7 @@ export const routes = {
     {
       href: "/",
       icon: Home,
-      text: "Resumen",
+      text: "Overview",
     },
     {
       href: "/onboarding",

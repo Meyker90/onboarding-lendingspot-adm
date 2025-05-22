@@ -183,7 +183,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-medium mb-4">Tareas</h3>
+        <h3 className="text-lg font-medium mb-4">Tasks</h3>
 
         <Form {...form}>
           <form className="space-y-6">
@@ -192,10 +192,10 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Título de la Tarea</FormLabel>
+                  <FormLabel>Task Title</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Ej: Completar formulario de datos personales"
+                      placeholder="Ex: Complete personal data form"
                       {...field}
                     />
                   </FormControl>
@@ -209,16 +209,16 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Descripción (Opcional)</FormLabel>
+                  <FormLabel>Description (Optional)</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Describe los detalles de la tarea..."
+                      placeholder="Describe the details of the task..."
                       {...field}
                       value={field.value || ""}
                     />
                   </FormControl>
                   <FormDescription>
-                    Instrucciones adicionales para esta tarea
+                    Additional instructions for this task
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -230,27 +230,27 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
               name="priority"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Prioridad</FormLabel>
+                  <FormLabel>Priority</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Selecciona la prioridad" />
+                        <SelectValue placeholder="Select Priority" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value={TaskPriority.LOW}>Baja</SelectItem>
-                      <SelectItem value={TaskPriority.MEDIUM}>Media</SelectItem>
-                      <SelectItem value={TaskPriority.HIGH}>Alta</SelectItem>
+                      <SelectItem value={TaskPriority.LOW}>Low</SelectItem>
+                      <SelectItem value={TaskPriority.MEDIUM}>Medium</SelectItem>
+                      <SelectItem value={TaskPriority.HIGH}>High</SelectItem>
                       <SelectItem value={TaskPriority.CRITICAL}>
-                        Crítica
+                        Critical
                       </SelectItem>
                     </SelectContent>
                   </Select>
                   <FormDescription>
-                    Nivel de prioridad para esta tarea
+                    Priority level for this task
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -269,9 +269,9 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                     />
                   </FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>Fecha de Vencimiento</FormLabel>
+                    <FormLabel>Due Date</FormLabel>
                     <FormDescription>
-                      Establecer una fecha límite para completar esta tarea
+                      Set a due date to complete this task
                     </FormDescription>
                   </div>
                 </FormItem>
@@ -280,7 +280,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
 
             {hasDueDate && (
               <div className="flex flex-col space-y-2">
-                <FormLabel>Seleccionar Fecha</FormLabel>
+                <FormLabel>Select Due Date</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
@@ -288,7 +288,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                       className="justify-start text-left font-normal"
                     >
                       <Calendar className="mr-2 h-4 w-4" />
-                      {dueDate ? "PPP" : <span>Seleccionar fecha</span>}
+                      {dueDate ? "PPP" : <span>Select Due Date</span>}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0">
@@ -310,7 +310,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                 </Button>
               )}
               <Button type="button" onClick={form.handleSubmit(onSubmit)}>
-                {editingTaskId ? "Actualizar Tarea" : "Añadir Tarea"}
+                {editingTaskId ? "Update Task" : "Add Task"}
               </Button>
             </div>
           </form>
@@ -318,13 +318,13 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
       </div>
 
       <div>
-        <h4 className="font-medium mb-4">Tareas Configuradas</h4>
+        <h4 className="font-medium mb-4">Configured Tasks</h4>
 
         {tasks.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-10">
               <p className="text-muted-foreground mb-4">
-                No hay tareas configuradas
+                No tasks configured
               </p>
               <Button
                 onClick={() => form.setFocus("title")}
@@ -332,7 +332,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                 className="flex items-center gap-2"
               >
                 <PlusCircle className="h-4 w-4" />
-                Añadir Primera Tarea
+                Add First Task
               </Button>
             </CardContent>
           </Card>
@@ -350,7 +350,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                         onClick={() => editTask(task)}
                       >
                         <PlusCircle className="h-4 w-4" />
-                        <span className="sr-only">Editar</span>
+                        <span className="sr-only">Edit</span>
                       </Button>
                       <Button
                         variant="ghost"
@@ -358,7 +358,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                         onClick={() => deleteTask(task.id)}
                       >
                         <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Eliminar</span>
+                        <span className="sr-only">Delete</span>
                       </Button>
                     </div>
                   </div>
@@ -366,7 +366,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                     {getPriorityBadge(task.priority)}
                     {task.dueDate && (
                       <span className="text-sm">
-                        Vence: "PPP"
+                        Expire: "PPP"
                       </span>
                     )}
                   </CardDescription>

@@ -153,7 +153,7 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-medium mb-4">Documentos Requeridos</h3>
+        <h3 className="text-lg font-medium mb-4">Required Documents</h3>
 
         <Form {...form}>
           <form className="space-y-6">
@@ -162,9 +162,9 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nombre del Documento</FormLabel>
+                  <FormLabel>Document Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ej: Identificación, CV, etc." {...field} />
+                    <Input placeholder="Ex: ID, CV, etc." {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -176,15 +176,15 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Descripción (Opcional)</FormLabel>
+                  <FormLabel>Description (Optional)</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Describe los requisitos del documento..."
+                      placeholder="Describe the requirements for this document..."
                       {...field}
                       value={field.value || ""}
                     />
                   </FormControl>
-                  <FormDescription>Instrucciones adicionales para este documento</FormDescription>
+                  <FormDescription>Additional instructions for this document</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -195,7 +195,7 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
               name="formats"
               render={() => (
                 <FormItem>
-                  <FormLabel>Formatos Permitidos</FormLabel>
+                  <FormLabel>Allowed Formats</FormLabel>
                   <div className="flex gap-2">
                     <FormControl>
                       <Input
@@ -211,7 +211,7 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
                       />
                     </FormControl>
                     <Button type="button" onClick={addFormat}>
-                      Añadir
+                      Add
                     </Button>
                   </div>
                   <div className="flex flex-wrap gap-2 mt-2">
@@ -226,12 +226,12 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
                           onClick={() => removeFormat(format)}
                         >
                           <X className="h-3 w-3" />
-                          <span className="sr-only">Eliminar</span>
+                          <span className="sr-only">Remove</span>
                         </Button>
                       </Badge>
                     ))}
                   </div>
-                  <FormDescription>Formatos de archivo aceptados para este documento</FormDescription>
+                  <FormDescription>File formats allowed for this document</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -242,11 +242,11 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
               name="maxSize"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tamaño Máximo (MB)</FormLabel>
+                  <FormLabel>Maximum Size (MB)</FormLabel>
                   <FormControl>
                     <Input type="number" min={1} {...field} />
                   </FormControl>
-                  <FormDescription>Tamaño máximo permitido para el archivo en megabytes</FormDescription>
+                  <FormDescription>Maximum file size allowed in megabytes</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -261,9 +261,9 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
                     <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>Documento Obligatorio</FormLabel>
+                    <FormLabel>Required Document</FormLabel>
                     <FormDescription>
-                      Si está marcado, este documento debe ser subido para completar la etapa
+                      If checked, this document must be uploaded to complete the stage
                     </FormDescription>
                   </div>
                 </FormItem>
@@ -285,15 +285,15 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
       </div>
 
       <div>
-        <h4 className="font-medium mb-4">Documentos Configurados</h4>
+        <h4 className="font-medium mb-4">Configured Documents</h4>
 
         {documents.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-10">
-              <p className="text-muted-foreground mb-4">No hay documentos configurados</p>
+              <p className="text-muted-foreground mb-4">No documents configured</p>
               <Button onClick={() => form.setFocus("name")} variant="outline" className="flex items-center gap-2">
                 <PlusCircle className="h-4 w-4" />
-                Añadir Primer Documento
+                Add First Document
               </Button>
             </CardContent>
           </Card>
@@ -307,11 +307,11 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
                     <div className="flex gap-1">
                       <Button variant="ghost" size="icon" onClick={() => editDocument(document)}>
                         <PlusCircle className="h-4 w-4" />
-                        <span className="sr-only">Editar</span>
+                        <span className="sr-only">Edit</span>
                       </Button>
                       <Button variant="ghost" size="icon" onClick={() => deleteDocument(document.id)}>
                         <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Eliminar</span>
+                        <span className="sr-only">Delete</span>
                       </Button>
                     </div>
                   </div>
@@ -325,7 +325,7 @@ export function DocumentForm({ stage, onUpdateStage }: DocumentFormProps) {
                         {format}
                       </Badge>
                     ))}
-                    <Badge variant="outline">Máx: {document.maxSize} MB</Badge>
+                    <Badge variant="outline">Max: {document.maxSize} MB</Badge>
                   </div>
                 </CardContent>
               </Card>
