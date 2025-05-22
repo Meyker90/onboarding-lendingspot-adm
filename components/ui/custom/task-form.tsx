@@ -366,7 +366,7 @@ export function TaskForm({ stage, onUpdateStage }: TaskFormProps) {
                     {getPriorityBadge(task.priority)}
                     {task.dueDate && (
                       <span className="text-sm">
-                        Vence: {format(task.dueDate, "PPP")}
+                        Vence: "PPP"
                       </span>
                     )}
                   </CardDescription>
