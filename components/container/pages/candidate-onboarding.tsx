@@ -1,48 +1,71 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { ArrowLeft, ArrowRight, CheckCircle, Clock } from "lucide-react"
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, CheckCircle, Clock } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function OnboardingPage() {
-  const [activeTab, setActiveTab] = useState("personal")
+  const [activeTab, setActiveTab] = useState("personal");
 
   const handleTabChange = (value: string) => {
-    setActiveTab(value)
-  }
+    setActiveTab(value);
+  };
 
   const getNextTab = () => {
-    const tabs = ["personal", "professional", "documents", "banking", "preferences"]
-    const currentIndex = tabs.indexOf(activeTab)
+    const tabs = [
+      "personal",
+      "professional",
+      "documents",
+      "banking",
+      "preferences",
+    ];
+    const currentIndex = tabs.indexOf(activeTab);
     if (currentIndex < tabs.length - 1) {
-      return tabs[currentIndex + 1]
+      return tabs[currentIndex + 1];
     }
-    return null
-  }
+    return null;
+  };
 
   const getPrevTab = () => {
-    const tabs = ["personal", "professional", "documents", "banking", "preferences"]
-    const currentIndex = tabs.indexOf(activeTab)
+    const tabs = [
+      "personal",
+      "professional",
+      "documents",
+      "banking",
+      "preferences",
+    ];
+    const currentIndex = tabs.indexOf(activeTab);
     if (currentIndex > 0) {
-      return tabs[currentIndex - 1]
+      return tabs[currentIndex - 1];
     }
-    return null
-  }
+    return null;
+  };
 
-  const nextTab = getNextTab()
-  const prevTab = getPrevTab()
+  const nextTab = getNextTab();
+  const prevTab = getPrevTab();
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-3xl font-bold tracking-tight">Onboarding Process</h2>
-          <p className="text-muted-foreground">Complete all phases to finish your incorporation</p>
+          <h2 className="text-3xl font-bold tracking-tight">
+            Onboarding Process
+          </h2>
+          <p className="text-muted-foreground">
+            Complete all phases to finish your incorporation
+          </p>
         </div>
         <div className="flex items-center space-x-2">
           <Link href="/">
@@ -57,7 +80,9 @@ export default function OnboardingPage() {
       <Card>
         <CardHeader>
           <CardTitle>Onboarding Progress</CardTitle>
-          <CardDescription>Your progress in the onboarding process</CardDescription>
+          <CardDescription>
+            Your progress in the onboarding process
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -69,7 +94,7 @@ export default function OnboardingPage() {
               </div>
               <div className="flex flex-col items-center">
                 <CheckCircle className="h-5 w-5 text-green-500 mb-1" />
-                <span className="font-medium">Professional</span>
+                <span className="font-medium">Offer Details</span>
               </div>
               <div className="flex flex-col items-center">
                 <Clock className="h-5 w-5 text-yellow-500 mb-1" />
@@ -77,24 +102,32 @@ export default function OnboardingPage() {
               </div>
               <div className="flex flex-col items-center">
                 <Clock className="h-5 w-5 text-gray-300 mb-1" />
-                <span className="font-medium text-muted-foreground">Banking</span>
+                <span className="font-medium text-muted-foreground">
+                  Banking
+                </span>
               </div>
               <div className="flex flex-col items-center">
                 <Clock className="h-5 w-5 text-gray-300 mb-1" />
-                <span className="font-medium text-muted-foreground">Preferences</span>
+                <span className="font-medium text-muted-foreground">
+                  Payroll
+                </span>
               </div>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
+      <Tabs
+        value={activeTab}
+        onValueChange={handleTabChange}
+        className="space-y-4"
+      >
         <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="personal">Personal</TabsTrigger>
-          <TabsTrigger value="professional">Professional</TabsTrigger>
+          <TabsTrigger value="professional">Offer Details</TabsTrigger>
           <TabsTrigger value="documents">Documents</TabsTrigger>
           <TabsTrigger value="banking">Banking</TabsTrigger>
-          <TabsTrigger value="preferences">Preferences</TabsTrigger>
+          <TabsTrigger value="preferences">Payroll</TabsTrigger>
         </TabsList>
 
         <TabsContent value="personal">
@@ -141,7 +174,7 @@ export default function OnboardingPage() {
         )}
       </div>
     </div>
-  )
+  );
 }
 
 function PersonalInfoForm() {
@@ -271,15 +304,17 @@ function PersonalInfoForm() {
         <Button>Save</Button>
       </CardFooter>
     </Card>
-  )
+  );
 }
 
 function ProfessionalInfoForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Professional Information</CardTitle>
-        <CardDescription>Enter your professional experience and skills</CardDescription>
+        <CardTitle>Offer Details</CardTitle>
+        <CardDescription>
+          Enter your professional experience and skills
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
@@ -374,248 +409,6 @@ function ProfessionalInfoForm() {
             defaultValue="Developer Full Stack"
           />
         </div>
-      </CardContent>
-      <CardFooter className="flex justify-between">
-        <Button variant="outline">Cancel</Button>
-        <Button>Save</Button>
-      </CardFooter>
-    </Card>
-  )
-}
-
-function DocumentsForm() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Legal Documents</CardTitle>
-        <CardDescription>Upload the necessary documents for your contract</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="id-document"
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Identity Document (DNI/NIE/Passport)
-            </label>
-            <span className="text-sm text-red-500">* Required</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <input
-              id="id-document"
-              type="file"
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              accept=".pdf,.jpg,.jpeg,.png"
-            />
-            <Button variant="outline" size="sm">
-              Upload
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground">Formats accepted: PDF, JPG, PNG. Maximum size: 5MB</p>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="work-permit"
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Work Permit (if applicable)
-            </label>
-            <span className="text-sm text-yellow-500">Optional</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <input
-              id="work-permit"
-              type="file"
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              accept=".pdf,.jpg,.jpeg,.png"
-            />
-            <Button variant="outline" size="sm">
-              Upload
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground">Formats accepted: PDF, JPG, PNG. Maximum size: 5MB</p>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="cv-document"
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Currículum Vitae
-            </label>
-            <span className="text-sm text-red-500">* Required</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <input
-              id="cv-document"
-              type="file"
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              accept=".pdf,.doc,.docx"
-            />
-            <Button variant="outline" size="sm">
-              Upload
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground">Formats accepted: PDF, DOC, DOCX. Maximum size: 5MB</p>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="academic-title"
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Academic Title
-            </label>
-            <span className="text-sm text-red-500">* Required</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <input
-              id="academic-title"
-              type="file"
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              accept=".pdf,.jpg,.jpeg,.png"
-            />
-            <Button variant="outline" size="sm">
-              Upload
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground">Formats accepted: PDF, JPG, PNG. Maximum size: 5MB</p>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="other-documents"
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Other Documents
-            </label>
-            <span className="text-sm text-yellow-500">Optional</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <input
-              id="other-documents"
-              type="file"
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-              accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-              multiple
-            />
-            <Button variant="outline" size="sm">
-              Upload
-            </Button>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Formats accepted: PDF, JPG, PNG, DOC, DOCX. Maximum size: 10MB
-          </p>
-        </div>
-      </CardContent>
-      <CardFooter className="flex justify-between">
-        <Button variant="outline">Cancel</Button>
-        <Button>Save</Button>
-      </CardFooter>
-    </Card>
-  )
-}
-
-function BankingInfoForm() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Banking Information</CardTitle>
-        <CardDescription>Enter your banking data for payment</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="space-y-2">
-          <label
-            htmlFor="bank-name"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-          >
-            Bank Name
-          </label>
-          <input
-            id="bank-name"
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            placeholder="Ej. Banco Santander"
-          />
-        </div>
-        <div className="space-y-2">
-          <label
-            htmlFor="account-holder"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-          >
-            Account Holder
-          </label>
-          <input
-            id="account-holder"
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            placeholder="Full Name of the Account Holder"
-          />
-        </div>
-        <div className="space-y-2">
-          <label
-            htmlFor="iban"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-          >
-            IBAN
-          </label>
-          <input
-            id="iban"
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            placeholder="ES91 2100 0418 4502 0005 1332"
-          />
-          <p className="text-xs text-muted-foreground">Format: ES followed by 22 digits</p>
-        </div>
-        <div className="space-y-2">
-          <label
-            htmlFor="swift-bic"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-          >
-            SWIFT/BIC (optional)
-          </label>
-          <input
-            id="swift-bic"
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            placeholder="Ej. BSCHESMMXXX"
-          />
-        </div>
-        <div className="space-y-2">
-          <div className="flex items-center space-x-2">
-            <input
-              id="terms"
-              type="checkbox"
-              className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-            />
-            <label
-              htmlFor="terms"
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
-              Confirm that the banking data provided are correct and authorize the company to make the corresponding
-              payments on this account.
-            </label>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter className="flex justify-between">
-        <Button variant="outline">Cancel</Button>
-        <Button>Save</Button>
-      </CardFooter>
-    </Card>
-  )
-}
-
-function PreferencesForm() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Work Preferences</CardTitle>
-        <CardDescription>Configure your labor preferences</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
         <div className="space-y-2">
           <label
             htmlFor="work-modality"
@@ -654,22 +447,24 @@ function PreferencesForm() {
             Preferred Work Days
           </label>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-            {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => (
-              <div key={day} className="flex items-center space-x-2">
-                <input
-                  id={`day-${day}`}
-                  type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
-                  defaultChecked
-                />
-                <label
-                  htmlFor={`day-${day}`}
-                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                >
-                  {day}
-                </label>
-              </div>
-            ))}
+            {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(
+              (day) => (
+                <div key={day} className="flex items-center space-x-2">
+                  <input
+                    id={`day-${day}`}
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                    defaultChecked
+                  />
+                  <label
+                    htmlFor={`day-${day}`}
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                  >
+                    {day}
+                  </label>
+                </div>
+              )
+            )}
           </div>
         </div>
         <div className="space-y-2">
@@ -770,8 +565,261 @@ function PreferencesForm() {
       </CardContent>
       <CardFooter className="flex justify-between">
         <Button variant="outline">Cancel</Button>
+        <Button>Save</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function DocumentsForm() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Legal Documents</CardTitle>
+        <CardDescription>
+          Upload the necessary documents for your contract
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="id-document"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Identity Document (DNI/NIE/Passport)
+            </label>
+            <span className="text-sm text-red-500">* Required</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <input
+              id="id-document"
+              type="file"
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              accept=".pdf,.jpg,.jpeg,.png"
+            />
+            <Button variant="outline" size="sm">
+              Upload
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Formats accepted: PDF, JPG, PNG. Maximum size: 5MB
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="work-permit"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Work Permit (if applicable)
+            </label>
+            <span className="text-sm text-yellow-500">Optional</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <input
+              id="work-permit"
+              type="file"
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              accept=".pdf,.jpg,.jpeg,.png"
+            />
+            <Button variant="outline" size="sm">
+              Upload
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Formats accepted: PDF, JPG, PNG. Maximum size: 5MB
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="cv-document"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Currículum Vitae
+            </label>
+            <span className="text-sm text-red-500">* Required</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <input
+              id="cv-document"
+              type="file"
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              accept=".pdf,.doc,.docx"
+            />
+            <Button variant="outline" size="sm">
+              Upload
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Formats accepted: PDF, DOC, DOCX. Maximum size: 5MB
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="academic-title"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Academic Title
+            </label>
+            <span className="text-sm text-red-500">* Required</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <input
+              id="academic-title"
+              type="file"
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              accept=".pdf,.jpg,.jpeg,.png"
+            />
+            <Button variant="outline" size="sm">
+              Upload
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Formats accepted: PDF, JPG, PNG. Maximum size: 5MB
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="other-documents"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Other Documents
+            </label>
+            <span className="text-sm text-yellow-500">Optional</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <input
+              id="other-documents"
+              type="file"
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+              multiple
+            />
+            <Button variant="outline" size="sm">
+              Upload
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Formats accepted: PDF, JPG, PNG, DOC, DOCX. Maximum size: 10MB
+          </p>
+        </div>
+      </CardContent>
+      <CardFooter className="flex justify-between">
+        <Button variant="outline">Cancel</Button>
+        <Button>Save</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function BankingInfoForm() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Banking Information</CardTitle>
+        <CardDescription>Enter your banking data for payment</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <label
+            htmlFor="bank-name"
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          >
+            Bank Name
+          </label>
+          <input
+            id="bank-name"
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            placeholder="Ej. Banco Santander"
+          />
+        </div>
+        <div className="space-y-2">
+          <label
+            htmlFor="account-holder"
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          >
+            Account Holder
+          </label>
+          <input
+            id="account-holder"
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            placeholder="Full Name of the Account Holder"
+          />
+        </div>
+        <div className="space-y-2">
+          <label
+            htmlFor="iban"
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          >
+            IBAN
+          </label>
+          <input
+            id="iban"
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            placeholder="ES91 2100 0418 4502 0005 1332"
+          />
+          <p className="text-xs text-muted-foreground">
+            Format: ES followed by 22 digits
+          </p>
+        </div>
+        <div className="space-y-2">
+          <label
+            htmlFor="swift-bic"
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          >
+            SWIFT/BIC (optional)
+          </label>
+          <input
+            id="swift-bic"
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            placeholder="Ej. BSCHESMMXXX"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center space-x-2">
+            <input
+              id="terms"
+              type="checkbox"
+              className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+            />
+            <label
+              htmlFor="terms"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            >
+              Confirm that the banking data provided are correct and authorize
+              the company to make the corresponding payments on this account.
+            </label>
+          </div>
+        </div>
+      </CardContent>
+      <CardFooter className="flex justify-between">
+        <Button variant="outline">Cancel</Button>
+        <Button>Save</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+function PreferencesForm() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Payroll</CardTitle>
+        <CardDescription>..</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4"></CardContent>
+      <CardFooter className="flex justify-between">
+        <Button variant="outline">Cancel</Button>
         <Button>Save and Finish</Button>
       </CardFooter>
     </Card>
-  )
+  );
 }
