@@ -45,7 +45,7 @@ export default function OnboardingPage() {
           <p className="text-muted-foreground">Complete all phases to finish your incorporation</p>
         </div>
         <div className="flex items-center space-x-2">
-          <Link href="/dashboard">
+          <Link href="/">
             <Button variant="outline">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
