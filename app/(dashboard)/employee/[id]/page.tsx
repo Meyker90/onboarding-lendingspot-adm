@@ -1,3 +1,5 @@
+// @ts-ignore
+
 "use client";
 
 import { useState } from "react";
@@ -202,7 +204,7 @@ const employeeData = {
   ],
 };
 
-export default function EmployeeDetailPage({ params }) {
+export default function EmployeeDetailPage({ params }: any) {
   const [newNote, setNewNote] = useState("");
   const [currentStatus, setCurrentStatus] = useState(employeeData.status);
   const [currentStage, setCurrentStage] = useState("Documentation");
