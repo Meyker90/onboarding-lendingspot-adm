@@ -41,15 +41,15 @@ function Authentication() {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     if (formState === "login") {
-      setUser({
-        id: "1",
-        name: "John",
-        lastName: "Doe",
-        email: "john@example.com",
-        role: "user",
-        createdAt: "2025-01-01T00:00:00.000Z",
-        updatedAt: "2025-01-01T00:00:00.000Z",
-      });
+      // setUser({
+      //   id: "1",
+      //   name: "John",
+      //   lastName: "Doe",
+      //   email: "john@example.com",
+      //   role: "user",
+      //   createdAt: "2025-01-01T00:00:00.000Z",
+      //   updatedAt: "2025-01-01T00:00:00.000Z",
+      // });
       redirect("/");
     } else alert("user registered");
   }
