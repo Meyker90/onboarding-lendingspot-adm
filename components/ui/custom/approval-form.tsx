@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import type { ProcessStage, ApprovalRequirement } from "@/types/onboarding"
+import type { ProcessStage, ApprovalRequirement } from "@/lib/onboarding-types"
 
 const approvalFormSchema = z.object({
   requiresApproval: z.boolean().default(false),

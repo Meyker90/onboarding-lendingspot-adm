@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import type { ProcessStage, DocumentRequirement } from "@/types/onboarding"
+import type { ProcessStage, DocumentRequirement } from "@/lib/onboarding-types"
 import { PlusCircle, Trash2, X } from "lucide-react"
 
 const documentFormSchema = z.object({
