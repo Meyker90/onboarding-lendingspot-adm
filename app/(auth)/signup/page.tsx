@@ -11,26 +11,24 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { useUserStore } from "@/stores/user-store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Image from "next/image";
-import { redirect } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import Link from "next/link";
+import Logo from "@/assets/logo";
 
 const formSchema = z.object({
-  email: z.string().trim().email({ message: "Debe ser un email válido" }),
+  email: z.string().trim().email({ message: "Must be a valid email" }),
   password: z
     .string()
     .trim()
-    .min(8, { message: "La contraseña debe tener al menos 8 caracteres" })
-    .max(32, { message: "La contraseña no debe exceder los 32 caracteres" }),
+    .min(8, { message: "Password must be at least 8 characters long" })
+    .max(32, { message: "Password cannot exceed 32 characters" }),
 });
 
-function Authentication() {
-  const { setUser } = useUserStore();
+const SIGNUP_URL = process.env.SIGNUP_URL || "";
 
+function Signup() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -40,39 +38,24 @@ function Authentication() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    if (formState === "login") {
-      // setUser({
-      //   id: "1",
-      //   name: "John",
-      //   lastName: "Doe",
-      //   email: "john@example.com",
-      //   role: "user",
-      //   createdAt: "2025-01-01T00:00:00.000Z",
-      //   updatedAt: "2025-01-01T00:00:00.000Z",
-      // });
-      redirect("/");
-    } else alert("user registered");
+    fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/signup`, {
+      method: "POST",
+      body: JSON.stringify(values),
+    })
+      .then((res) => res.json())
+      .then((data) => console.log(data));
   }
-
-  const [formState, setFormState] = useState<"login" | "register">("login");
 
   return (
     <section className="flex flex-col items-center justify-center h-[80dvh]">
       <article className="flex flex-col gap-8 min-w-[370px]">
-        <Image
-          src="/logo.png"
-          className="w-[200px] self-center"
-          alt="Logo"
-          width={150}
-          height={150}
-        />
-        <div className=" ">
+        <Logo />
+        <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            {formState === "login" ? "Log in" : "Sign up"}
+            Sign up
           </h1>
           <p className="text-muted-foreground">
-            Complete the fields with your data to{" "}
-            {formState === "login" ? "sign in" : "sign up"}
+            Fill in the fields with your data to sign up
           </p>
         </div>
         <Form {...form}>
@@ -85,14 +68,13 @@ function Authentication() {
                   <FormLabel>Email</FormLabel>
                   <FormControl>
                     <Input
-                      className="text-xl"
-                      placeholder="mike10@example.com"
+                      className="select-none"
+                      placeholder="mike@gmail.com"
                       {...field}
                     />
                   </FormControl>
                   <FormDescription>
-                    Insert your email to{" "}
-                    {formState === "login" ? "sign in" : "sign up"}
+                    Insert your email to sign up
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -106,14 +88,14 @@ function Authentication() {
                   <FormLabel>Password</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="miketenexample"
+                      className="select-text"
+                      placeholder="mikeexample"
                       type="password"
                       {...field}
                     />
                   </FormControl>
                   <FormDescription>
-                    Choose a password to{" "}
-                    {formState === "login" ? "sign in" : "sign up"}
+                    Choose a password to sign up
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -121,23 +103,11 @@ function Authentication() {
             />
             <div className="flex gap-5">
               <Button type="submit">Send</Button>
-              {formState === "login" ? (
-                <Button
-                  onClick={() => setFormState("register")}
-                  variant={"link"}
-                  type="button"
-                >
-                  Don't have an account?
-                </Button>
-              ) : (
-                <Button
-                  onClick={() => setFormState("login")}
-                  variant={"link"}
-                  type="button"
-                >
+              <Link href="/login">
+                <Button variant={"link"} type="button">
                   Already have an account?
                 </Button>
-              )}
+              </Link>
             </div>
           </form>
         </Form>
@@ -146,4 +116,4 @@ function Authentication() {
   );
 }
 
-export default Authentication;
+export default Signup;
